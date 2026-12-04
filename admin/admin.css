@@ -1,0 +1,11 @@
+.tabs{display:flex;gap:.5rem;overflow-x:auto;margin-bottom:1.5rem;padding-bottom:.3rem}
+.list{display:grid;gap:.7rem;margin:1rem 0}
+.item{display:flex;align-items:center;gap:.8rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.7rem .9rem;flex-wrap:wrap}
+.item .thumb{width:64px;height:44px;border-radius:8px;background:var(--primary-soft);object-fit:cover;flex:none}
+.item .info{flex:1;min-width:160px}.item .info b{display:block}.item .info small{color:var(--muted)}
+.item .acts{display:flex;gap:.35rem;flex-wrap:wrap}
+.badge{font-size:.78rem;padding:.1rem .6rem;border-radius:99px;background:#eee;color:#555}.badge.on{background:#dff3e9;color:#166a44}
+.big{font-size:1.6rem;font-weight:700;color:var(--primary)}h2{margin:.2rem 0 .6rem}
+dialog{max-height:92vh;overflow:auto}#lessonDlg,#textDlg{width:min(560px,94vw)}
+.note{background:var(--primary-soft);border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem;font-size:.92rem;line-height:1.9}
+.sub{color:var(--muted)}

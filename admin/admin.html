@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة الإدارة | Moaz Osman</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="admin.css">
+</head><body>
+<div class="offline" id="offline">لا يوجد اتصال بالإنترنت</div>
+
+<!-- تسجيل دخول الأدمن (يعمل من أي جهاز بدون الضغط المطوّل) -->
+<div id="deny" class="wrap" hidden><form class="card" id="adLogin" style="max-width:440px;margin:8vh auto" novalidate>
+  <span class="brand-name">Moaz Osman</span><h1>لوحة الإدارة</h1><p class="sub" id="denyMsg"></p>
+  <div class="field"><label for="ad_e">البريد الإلكتروني</label><input id="ad_e" type="email" dir="ltr" autocomplete="email" required></div>
+  <div class="field"><label for="ad_p">كلمة المرور</label><input id="ad_p" type="password" dir="ltr" autocomplete="current-password" required></div>
+  <button class="btn primary full" type="submit">دخول</button>
+  <a class="btn full" href="../index.html" style="margin-top:.6rem">العودة للموقع</a>
+</form></div>
+<div id="loading" class="wrap"><div class="skel"></div></div>
+
+<div id="panel" hidden>
+<header class="topbar"><div class="topbar-in"><span class="brand"><span class="brand-name">Moaz Osman</span><span class="tag">الإدارة</span></span>
+<div class="user-box"><a class="btn small" href="../index.html">الموقع</a><button class="btn small" id="logout">خروج</button></div></div></header>
+<div class="wrap">
+<nav class="tabs" id="tabs">
+<button class="chip on" data-tab="lessons">الدروس</button><button class="chip" data-tab="cats">التصنيفات</button><button class="chip" data-tab="notifs">الإشعارات</button><button class="chip" data-tab="settings">إعدادات المنصة</button>
+<button class="chip" data-tab="users">الحسابات</button><button class="chip" data-tab="export">إدارة وتصدير النسخة</button></nav>
+
+<section id="tab-lessons"><div class="row-between"><h2>إدارة الدروس</h2><button class="btn primary" id="addLesson">+ درس جديد</button></div><div id="lessonList" class="list"></div></section>
+<section id="tab-cats" hidden><div class="row-between"><h2>التصنيفات</h2><button class="btn primary" id="addCat">+ تصنيف جديد</button></div><div id="catList" class="list"></div></section>
+
+<section id="tab-notifs" hidden><h2>الإشعارات</h2>
+<form class="card" id="notifForm" novalidate>
+<div class="field"><label>عنوان الإشعار</label><input id="n_title" maxlength="140" required></div>
+<div class="field"><label>نص الإشعار (اختياري)</label><textarea id="n_body" rows="2" maxlength="300"></textarea></div>
+<div class="grid2"><div class="field"><label>ربط بدرس (اختياري)</label><select id="n_lesson"></select></div><div class="field"><label>أو رابط مخصص</label><input id="n_url" dir="ltr" placeholder="https://..."></div></div>
+<p class="hint" style="margin-bottom:1rem">عند الضغط على الإشعار يفتح الرابط. بدون رابط يظهر الإشعار كرسالة فقط. يصل لجميع من داخل الموقع.</p>
+<button class="btn primary" type="submit">إرسال الإشعار</button></form>
+<div id="notifList" class="list"></div></section>
+
+<section id="tab-settings" hidden><h2>إعدادات المنصة</h2><form class="card" id="settingsForm" novalidate>
+<div class="field"><label>اسم المنصة</label><input id="s_name" maxlength="60" required></div>
+<div class="field"><label>وصف المنصة</label><textarea id="s_desc" rows="3" maxlength="400"></textarea></div>
+<div class="grid2"><div class="field"><label>صورة الملكية (صورتك)</label><input type="file" id="s_owner" accept="image/jpeg,image/png,image/webp"><span class="hint" id="s_owner_h"></span></div>
+<div class="field"><label>صورة الشعار</label><input type="file" id="s_logo" accept="image/jpeg,image/png,image/webp"><span class="hint" id="s_logo_h"></span></div></div>
+<div class="grid2"><div class="field"><label>نص التوقيع</label><input id="s_sign" maxlength="40"></div>
+<div class="field"><label>أو صورة توقيع (PNG شفاف أفضل)</label><input type="file" id="s_sign_img" accept="image/jpeg,image/png,image/webp"><span class="hint" id="s_sign_h"></span></div></div>
+<div class="field"><label>معلومات الفوتر</label><textarea id="s_footer" rows="2" maxlength="300"></textarea></div>
+<div class="field"><label>اللون الأساسي</label><input type="color" id="s_color" style="max-width:120px;padding:.2rem"></div>
+<h3 style="margin:.8rem 0">الاشتراك المجاني</h3>
+<label class="check"><input type="checkbox" id="s_sub_on"><span>تفعيل زر «اشتراك مجاني» للجميع</span></label>
+<div class="grid2"><div class="field"><label>عنوان الاشتراك</label><input id="s_sub_title" maxlength="60"></div><div class="field"><label>رابط انضمام (اختياري: قناة واتساب / تيليجرام)</label><input id="s_sub_url" dir="ltr" placeholder="https://..."></div></div>
+<div class="field"><label>نص الاشتراك</label><textarea id="s_sub_text" rows="2" maxlength="300"></textarea></div>
+<h3 style="margin:.8rem 0">روابط التواصل</h3><div class="grid2" id="socialFields"></div>
+<h3 style="margin:.8rem 0">ربط Supabase (للنسخة المصدّرة)</h3>
+<div class="note"><b>المتطلبات لتعمل النسخة المنشورة:</b><br>١) تشغيل ملف schema.sql في SQL Editor.<br>٢) وضع رابط موقعك في Authentication ← URL Configuration (Site URL).<br>٣) تعطيل Confirm email إن أردت الدخول المباشر بعد التسجيل.<br>٤) استخدام المفتاح العام (publishable / anon) فقط. المفتاح السري ممنوع.</div>
+<div class="field"><label>Project URL</label><input id="c_url" dir="ltr" placeholder="https://xxxx.supabase.co"></div>
+<div class="field"><label>Publishable / anon key</label><input id="c_key" dir="ltr"><span class="hint">القيم الحالية معبّأة تلقائياً. عدّلها فقط لو أردت تصدير نسخة مربوطة بمشروع آخر.</span></div>
+<button class="btn primary" type="submit">حفظ الإعدادات</button></form></section>
+
+<section id="tab-users" hidden><h2>الحسابات المسجلة</h2><p class="sub" id="userStats"></p><p class="sub">للأمان: لا يمكن عرض كلمات المرور أو تغييرها من هنا، ومنح دور الأدمن يتم فقط من قاعدة البيانات (انظر README).</p><div id="userList" class="list"></div></section>
+
+<section id="tab-export" hidden><h2>إدارة وتصدير نسخة الموقع</h2><div class="card">
+<div class="grid2"><div><span class="hint">رقم إصدار النسخة</span><p class="big" id="exVer">—</p></div><div><span class="hint">تاريخ آخر تصدير</span><p class="big" id="exDate">—</p></div></div>
+<p class="sub">النسخة المصدّرة تعرض البيانات كما كانت لحظة التصدير ولا تتغير عند تعديل اللوحة، ومربوطة بنفس Supabase المحدد في الإعدادات. جاهزة للرفع على GitHub Pages.</p>
+<div class="dlg-actions" style="flex-wrap:wrap"><button class="btn" id="saveAll">حفظ التعديلات</button><button class="btn" id="previewBtn">معاينة النسخة</button><button class="btn primary" id="exportBtn">تصدير المشروع ZIP</button><button class="btn primary" id="exportSingleBtn">تصدير index.html واحد</button></div>
+<p class="hint" style="margin-top:1rem">ZIP = موقع كامل مع لوحة الإدارة (موصى به). index.html واحد = الموقع فقط بملف واحد، وللوحة الإدارة ارفع معه مجلدي admin وconfig.</p></div></section>
+</div></div>
+
+<dialog id="lessonDlg"><form id="lessonForm" novalidate><h3 id="lessonTitle">درس</h3>
+<div class="field"><label>اسم الدرس</label><input id="l_title" maxlength="160" required></div>
+<div class="field"><label>وصف الدرس</label><textarea id="l_desc" rows="3" maxlength="500"></textarea></div>
+<div class="field"><label>صورة الدرس (JPG / PNG / WebP حتى 3MB)</label><input type="file" id="l_img" accept="image/jpeg,image/png,image/webp"></div>
+<div class="grid2"><div class="field"><label>التصنيف</label><select id="l_cat"></select></div><div class="field"><label>ترتيب الظهور</label><input id="l_order" type="number" min="0" value="0"></div></div>
+<div class="field"><label>رابط الدرس</label><input id="l_url" dir="ltr" placeholder="https://..." required></div>
+<label class="check"><input type="checkbox" id="l_pub"><span>منشور (يظهر للطلاب)</span></label>
+<label class="check"><input type="checkbox" id="l_notify"><span>إرسال إشعار للجميع بهذا الدرس (عند النشر)</span></label>
+<p class="hint">معاينة البطاقة:</p><div id="l_preview" class="lessons" style="grid-template-columns:1fr"></div>
+<div class="dlg-actions"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" data-close>إلغاء</button></div></form></dialog>
+<dialog id="textDlg"><form id="textForm"><h3 id="textTitle"></h3><div class="field"><input id="textVal" maxlength="60" required></div><div class="dlg-actions"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" data-close>إلغاء</button></div></form></dialog>
+<dialog id="confirmDlg"><form method="dialog"><h3>تأكيد</h3><p id="confirmMsg" style="margin-bottom:1rem"></p><div class="dlg-actions"><button class="btn danger" value="yes">نعم، تابع</button><button class="btn" value="no">إلغاء</button></div></form></dialog>
+<div class="toasts" id="toasts"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="../config/supabase-config.js"></script>
+<script src="admin.js"></script>
+</body></html>
