@@ -9,6 +9,7 @@ const safeUrl = u => { try { const x = new URL(u, location.href); return ['http:
 const BUCKET = 'media', OK_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }, MAX_SIZE = 3 * 1024 * 1024;
 const SOCIAL = { whatsapp: 'واتساب (رابط)', telegram: 'تيليجرام', facebook: 'فيسبوك', instagram: 'إنستغرام', youtube: 'يوتيوب', x: 'X', email: 'البريد الإلكتروني' };
 const sb = window.supabase && cfg.SUPABASE_URL && !/YOUR_/.test(cfg.SUPABASE_URL) ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
+window.MOAZ_SB = sb;
 const S = { cats: [], lessons: [], notifs: [], settings: {}, users: [], editing: null, previewImg: '', authBound: false };
 
 function toast(m, t = 'info') { const e = document.createElement('div'); e.className = 'toast ' + t; e.textContent = m; $('#toasts').append(e); setTimeout(() => e.remove(), 4500); }
@@ -237,7 +238,7 @@ $('#exportBtn').onclick = e => act(e.currentTarget, async () => {
   if (!window.JSZip) throw new Error('تعذّر تحميل JSZip. تحقق من الإنترنت.');
   const { data, version, files, config } = await collect('zip'), zip = new JSZip();
   Object.entries(files).forEach(([p, b]) => zip.file(p, b));
-  for (const f of ['index.html', 'style.css', 'script.js', 'README.md', 'database/schema.sql', 'admin/admin.html', 'admin/admin.css', 'admin/admin.js']) zip.file(f, await getText('../' + f));
+  for (const f of ['index.html', 'style.css', 'script.js', 'README.md', 'database/schema.sql', 'database/update-v3.sql', 'extras.js', 'extras.css', 'admin/extras-admin.js', 'admin/admin.html', 'admin/admin.css', 'admin/admin.js']) zip.file(f, await getText('../' + f));
   zip.file('assets/images/owner.jpg', await getBlob('../assets/images/owner.jpg'));
   zip.file('assets/icons/.gitkeep', ''); zip.file('assets/fonts/.gitkeep', ''); zip.file('.nojekyll', '');   // .nojekyll لتوافق GitHub Pages
   zip.file('data/site-data.js', 'window.SITE_DATA = ' + JSON.stringify(data, null, 2) + ';\n'); zip.file('config/supabase-config.js', config);
@@ -250,6 +251,8 @@ $('#exportSingleBtn').onclick = e => act(e.currentTarget, async () => {
   const parts = [['<link rel="stylesheet" href="style.css">', `<style>\n${css}\n</style>`], ['<script src="config/supabase-config.js"></script>', `<script>\n${safe(config)}</script>`],
     ['<script src="data/site-data.js"></script>', `<script>\nwindow.SITE_DATA = ${safe(JSON.stringify(data))};\n</script>`], ['<script src="script.js"></script>', `<script>\n${safe(js)}\n</script>`]];
   for (const [from, to] of parts) { if (!html.includes(from)) throw new Error('تعذّر بناء الملف الواحد: index.html تغيّر. استخدم تصدير ZIP.'); html = html.replace(from, () => to); }
+  const ex = await getText('../extras.js'), exc = await getText('../extras.css');
+  html = html.replace('<link rel="stylesheet" href="extras.css">', () => `<style>${exc}</style>`).replace('<script src="extras.js"></script>', () => `<script>${safe(ex)}</script>`);
   html = html.split('assets/images/owner.jpg').join(owner);
   download(new Blob([html], { type: 'text/html;charset=utf-8' }), 'index.html'); await finishExport(version);
 });

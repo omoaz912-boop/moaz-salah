@@ -9,3 +9,4 @@
 dialog{max-height:92vh;overflow:auto}#lessonDlg,#textDlg{width:min(560px,94vw)}
 .note{background:var(--primary-soft);border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem;font-size:.92rem;line-height:1.9}
 .sub{color:var(--muted)}
+.xpre{white-space:pre-wrap;font:inherit;margin:.6rem 0}.xfind{width:100%;padding:.6rem;margin-bottom:.6rem;border:1px solid var(--line);border-radius:12px}#tab-control .btn{margin:.2rem}#tab-control .card{margin-bottom:1rem;max-height:70vh;overflow:auto}

@@ -20,6 +20,8 @@ if (new URLSearchParams(location.search).get('preview') === '1') {
 const state = { user: null, profile: null, settings: {}, cats: [], lessons: [], notifs: [], sub: false, cat: 'all', q: '', manualOut: false, entering: false, prevSeen: 0,
   likes: new Set(), cm: {}, open: new Set(), pend: new Set(), ch: null, poll: null };
 
+window.MOAZ = { sb, state };
+
 /* ---------- أدوات واجهة ---------- */
 function toast(msg, type = 'info') {
   const t = document.createElement('div'); t.className = 'toast ' + type; t.textContent = msg;
@@ -176,18 +178,18 @@ async function refreshCounts() {
 }
 
 /* التعليقات */
-const CMT_COLS = 'id,lesson_id,user_id,author_name,author_is_admin,body,created_at';
+const CMT_COLS = 'id,lesson_id,user_id,author_name,author_is_admin,body,created_at,parent_id';
 function cmtHtml(c) {
   const can = c.user_id === state.user?.id || state.profile?.role === 'admin';
   const av = c.author_is_admin ? `<img alt="" src="${esc(state.settings.owner_image_url || DEFAULT_OWNER)}">` : esc((String(c.author_name || '').trim()[0] || '؟'));
-  return `<div class="cmt" data-cid="${esc(c.id)}"><div class="cmt-av">${av}</div>
-    <div class="cmt-main"><div class="cmt-top"><b>${esc(c.author_name || 'طالب')}</b>${c.author_is_admin ? '<span class="badge-admin">المدرّس</span>' : ''}<small>${esc(ago(c.created_at))}</small></div><p>${esc(c.body)}</p></div>
+  return `<div class="cmt ${c.parent_id ? 'reply' : ''}" data-cid="${esc(c.id)}"><div class="cmt-av">${av}</div>
+    <div class="cmt-main"><div class="cmt-top"><b>${esc(c.author_name || 'طالب')}</b>${c.author_is_admin ? '<span class="badge-admin">المدرّس</span>' : ''}<small>${esc(ago(c.created_at))}</small></div><p>${esc(c.body)}</p><button type="button" class="link rbtn" data-reply="${esc(c.parent_id || c.id)}" data-to="${esc(c.author_name)}">رد</button></div>
     ${can ? `<button type="button" class="btn small danger cmt-del" data-delc aria-label="حذف التعليق">${IC('trash')}</button>` : ''}</div>`;
 }
 function paintComments(id) {
   const card = cardEl(id); if (!card) return;
   const box = $('.cmt-list', card), list = state.cm[id], stick = box.scrollTop + box.clientHeight >= box.scrollHeight - 40;
-  box.innerHTML = !list ? '<div class="cmt-empty">جارٍ التحميل…</div>' : list.length ? list.map(cmtHtml).join('') : '<div class="cmt-empty">لا توجد تعليقات بعد. كن أول من يعلّق 👇</div>';
+  box.innerHTML = !list ? '<div class="cmt-empty">جارٍ التحميل…</div>' : list.length ? list.filter(c => !c.parent_id).flatMap(c => [c, ...list.filter(r => r.parent_id === c.id)]).map(cmtHtml).join('') : '<div class="cmt-empty">لا توجد تعليقات بعد. كن أول من يعلّق 👇</div>';
   if (stick) box.scrollTop = box.scrollHeight;
 }
 async function loadComments(id, quiet) {
@@ -220,9 +222,9 @@ async function sendComment(form) {
   const id = form.closest('.lcard').dataset.id, inp = $('input', form), body = inp.value.trim();
   if (!body || !needSb() || !state.user) return;
   await busy($('button', form), async () => {
-    const { data, error } = await sb.from('lesson_comments').insert({ lesson_id: id, body }).select(CMT_COLS).single();
+    const { data, error } = await sb.from('lesson_comments').insert({ lesson_id: id, body, parent_id: form.dataset.reply || null }).select(CMT_COLS).single();
     if (error) return toast(arError(error), 'error');
-    inp.value = ''; addComment(data, true);
+    inp.value = ''; delete form.dataset.reply; inp.placeholder = 'اكتب تعليقاً…'; addComment(data, true);
   });
 }
 async function delComment(cid, btn) {
@@ -407,6 +409,7 @@ function bindApp() {
   $('#lessons').addEventListener('click', e => {
     const card = e.target.closest('.lcard'); if (!card) return; const id = card.dataset.id;
     if (e.target.closest('[data-like]')) toggleLike(id);
+    else if (e.target.closest('[data-reply]')) { const b = e.target.closest('[data-reply]'), fm = $('.cmt-form', card); fm.dataset.reply = b.dataset.reply; const i = $('input', fm); i.placeholder = 'رد على ' + b.dataset.to; i.focus(); }
     else if (e.target.closest('[data-cmt]')) toggleComments(id);
     else { const d = e.target.closest('[data-delc]'); if (d) delComment(d.closest('.cmt').dataset.cid, d); }
   });
