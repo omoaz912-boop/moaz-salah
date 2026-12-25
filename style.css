@@ -174,3 +174,10 @@ body:not(.show-cmt) :is([data-cmt],.cmts,.lastc),body:not(.show-top) :is(.topsta
 .sp-bar{width:220px;height:6px;border-radius:9px;background:#ffffff22;overflow:hidden}
 .sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#4fe0b5,#f6c85f);animation:fill 2.5s ease-out both}
 @keyframes spin{to{transform:rotate(1turn)}}@keyframes beat{50%{transform:scale(1.07)}}@keyframes shine{to{background-position:200%}}@keyframes fill{from{width:0}to{width:100%}}
+/* v5 */
+.sp-ring{width:96px;height:96px}.sp-ring img{width:70px;height:70px}.sp-ring::after{inset:-10px}
+.sp-bar i{animation-duration:var(--secs,2s)}
+.wa-fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:var(--ws);height:var(--ws);border-radius:50%;background:var(--wc);display:grid;place-items:center;z-index:80;animation:wafloat 1.8s ease-in-out infinite}
+.wa-fab svg{width:62%;height:62%}.wa-fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wc);animation:wapulse 1.8s ease-out infinite}
+@keyframes wafloat{50%{transform:translateY(-8px)}}@keyframes wapulse{to{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wa-fab,.wa-fab::after{animation:none}}

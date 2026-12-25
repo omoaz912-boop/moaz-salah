@@ -13,7 +13,7 @@ const sb = configured && window.supabase ? window.supabase.createClient(cfg.SUPA
   { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
 
 // النسخة المنشورة أو المعاينة: بيانات ثابتة (لا تتغير تلقائياً عند تعديل لوحة الإدارة)
-let snapshot = cfg.MODE === 'published' ? window.SITE_DATA : null;
+let snapshot = cfg.MODE === 'published' && !window.supabase ? window.SITE_DATA : null;
 if (new URLSearchParams(location.search).get('preview') === '1') {
   try { snapshot = JSON.parse(localStorage.getItem('moaz_preview')); } catch { /* تجاهل */ }
 }
@@ -322,12 +322,12 @@ async function enterApp(user) {
   if (state.entering) return; state.entering = true;
   try {
     state.user = user;
+    show('app'); showPage('home'); $('#lessons').innerHTML = '<div class="skel"></div>'.repeat(3);
     const { data: p } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
     state.profile = p || {};
     const full = [p?.first_name, p?.last_name].filter(Boolean).join(' ') || user.email;
     $('#userName').textContent = full; $('#welcomeName').textContent = p?.first_name || full;
     await loadPublicSettings();
-    show('app'); showPage('home');
     await loadLessons();
     loadNotifs(true).catch(() => {}); loadSub().catch(() => {}); startLive();
   } catch (e) { console.error(e); toast(arError(e), 'error'); show('app'); $('#lessons').innerHTML = '<div class="empty">تعذّر تحميل الدروس. حدّث الصفحة وحاول مجدداً.</div>'; }
@@ -351,8 +351,9 @@ function bindAuth() {
     const email = loginId($('#le').value), pw = $('#lp').value;
     if (!emailOk(email) || !pw) return toast('أدخل بريداً إلكترونياً صحيحاً وكلمة المرور.', 'error');
     await busy(e.submitter, async () => {
-      const { error } = await sb.auth.signInWithPassword({ email, password: pw });
-      if (error) toast(arError(error), 'error'); else $('#lp').value = '';
+      const { data, error } = await sb.auth.signInWithPassword({ email, password: pw });
+      if (error) return toast(arError(error), 'error');
+      $('#lp').value = ''; setTimeout(() => { if (state.user?.id !== data.user.id) enterApp(data.user); }, 0);
     });
   };
 

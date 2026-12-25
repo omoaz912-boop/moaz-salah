@@ -6,15 +6,18 @@
 <meta name="theme-color" content="#1f6f5c">
 <title>Moaz Osman | منصة تعليمية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="extras.css">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="extras.css?v=5">
 </head>
 <body>
 <div id="splash" role="status" aria-label="جارٍ التحميل"><div class="sp-ring"><img id="spImg" alt="" src="assets/images/owner.jpg"></div>
 <b class="sp-name" dir="ltr">Moaz Osman</b><div class="sp-bar"><i></i></div><small>بجميع الحقوق محفوظة لدى moaz © 2026</small></div>
 <script>try{var u=localStorage.getItem('moaz_loader');if(u)document.getElementById('spImg').src=u}catch(e){}
-setTimeout(function(){var s=document.getElementById('splash');s.classList.add('done');setTimeout(function(){s.remove()},700)},2600)</script>
+(function(){var t=Date.now(),min=2;try{min=+localStorage.getItem('moaz_secs')||2}catch(e){}
+var i=setInterval(function(){var d=(Date.now()-t)/1000,r=document.querySelector('.view.active');if(d<min||(!r&&d<9))return;clearInterval(i);
+if(!r)document.getElementById('view-login').classList.add('active');var s=document.getElementById('splash');s.classList.add('done');setTimeout(function(){s.remove()},500)},150);
+document.getElementById('splash').style.setProperty('--secs',min+'s')})()</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
@@ -150,10 +153,10 @@ setTimeout(function(){var s=document.getElementById('splash');s.classList.add('d
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
-<script src="config/supabase-config.js"></script>
+<script src="config/supabase-config.js?v=5"></script>
 <script src="data/site-data.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=5"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="extras.js"></script>
-<script src="features.js"></script>
+<script src="extras.js?v=5"></script>
+<script src="features.js?v=5"></script>
 </body></html>

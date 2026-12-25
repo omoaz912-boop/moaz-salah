@@ -13,6 +13,14 @@ sb.rpc('ui_config').then(({ data: c }) => {
     const { data: n } = await sb.rpc('contact'); if (!n) return alert('رقم الواتساب لم يُضف بعد.');
     location.href = 'https://wa.me/' + n.replace(/\D/g, '') + '?text=' + encodeURIComponent('دخول طارئ: لا أستطيع دخول المنصة. رقمي: ' + $('#le').value);
   };
+  if (c.wa_enabled && c.wa_number) {
+    const w = document.createElement('a'); w.className = 'wa-fab'; w.target = '_blank'; w.rel = 'noopener'; w.setAttribute('aria-label', 'واتساب');
+    w.href = 'https://wa.me/' + c.wa_number.replace(/\D/g, '') + '?text=' + encodeURIComponent(c.wa_message || '');
+    w.style.cssText = `--wc:${c.wa_color};--ws:${c.wa_size}px`;
+    w.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M3.500 20.500 5 16a8.500 8.500 0 1 1 3.200 3.100z"/><path d="M8.500 8.500c0 4 3 7 7 7l1-1.800-2.300-1-1 1c-1.500-.500-2.500-1.600-3-3l1-1-1-2.300z" fill="#fff"/></svg>';
+    document.body.append(w);
+  }
+  try { localStorage.setItem('moaz_secs', c.loader_seconds || 2); } catch {}
   try { c.loader_image ? localStorage.setItem('moaz_loader', c.loader_image) : localStorage.removeItem('moaz_loader'); } catch {}
 });
 let counts = {}, t;

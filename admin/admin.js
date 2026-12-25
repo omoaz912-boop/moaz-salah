@@ -60,6 +60,7 @@ async function shrink(f) {
     return b && b.type === 'image/webp' && b.size < f.size ? new File([b], 'i.webp', { type: b.type }) : f;
   } catch { return f; }
 }
+window.moazUpload = upload;
 async function upload(file, folder) {
   file = await shrink(file);
   if (!OK_TYPES[file.type]) throw new Error('نوع الصورة غير مدعوم. استخدم JPG أو PNG أو WebP (صور HEIC غير مدعومة).');
