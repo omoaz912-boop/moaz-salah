@@ -8,8 +8,8 @@ const waBtn = (label, msg) => { const a = el('a', 'btn primary full', label); a.
 /* نسيت كلمة المرور: واتساب بدل البريد */
 const f = $('#forgotForm');
 $('.field', f).remove(); $('[type=submit]', f).remove(); $('.sub', f).textContent = 'ابعت لمعاذ على واتساب وهيعمل لك كلمة مرور جديدة.';
-$('.sub', f).after(waBtn('مراسلة معاذ على واتساب', 'السلام عليكم، نسيت كلمة المرور في المنصة. بريدي المسجل: '));
-sb.rpc('contact').then(r => { phone = r.data || ''; f.querySelector('a.btn').href = wa('السلام عليكم، نسيت كلمة المرور في المنصة. بريدي المسجل: '); });
+$('.sub', f).after(waBtn('مراسلة معاذ على واتساب', 'السلام عليكم، نسيت كلمة المرور في المنصة. رقمي المسجل: '));
+sb.rpc('contact').then(r => { phone = r.data || ''; f.querySelector('a.btn').href = wa('السلام عليكم، نسيت كلمة المرور في المنصة. رقمي المسجل: '); });
 
 function dialog(title, ...nodes) { const d = el('dialog', 'xdlg'); d.append(el('h3', '', title), ...nodes); const c = el('button', 'btn full', 'إغلاق'); c.onclick = () => d.close(); d.append(c); d.onclose = () => d.remove(); document.body.append(d); d.showModal(); return d; }
 const top = el('button', 'topstar'); top.hidden = true; $('.topbar').append(top);

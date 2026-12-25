@@ -336,6 +336,8 @@ async function enterApp(user) {
 function showPage(p) { $('#page-home').hidden = p !== 'home'; $('#page-about').hidden = p !== 'about'; window.scrollTo(0, 0); }
 
 /* ---------- التحقق ---------- */
+const normPhone = v => v.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '').replace(/^(0020|20)(?=1)/, '0');
+const loginId = v => v.includes('@') ? v.trim() : normPhone(v) ? normPhone(v) + '@phone.moazosman.app' : '';
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const phoneOk = v => /^\+?[0-9\s-]{8,16}$/.test(v);
 const passErr = v => v.length < 8 ? 'كلمة المرور يجب ألا تقل عن 8 أحرف.' : !/[A-Za-z\u0600-\u06FF]/.test(v) || !/[0-9]/.test(v) ? 'كلمة المرور يجب أن تحتوي حرفاً ورقماً.' : '';
@@ -346,7 +348,7 @@ function bindAuth() {
 
   $('#loginForm').onsubmit = async e => {
     e.preventDefault(); if (!needSb()) return;
-    const email = $('#le').value.trim(), pw = $('#lp').value;
+    const email = loginId($('#le').value), pw = $('#lp').value;
     if (!emailOk(email) || !pw) return toast('أدخل بريداً إلكترونياً صحيحاً وكلمة المرور.', 'error');
     await busy(e.submitter, async () => {
       const { error } = await sb.auth.signInWithPassword({ email, password: pw });
@@ -356,10 +358,10 @@ function bindAuth() {
 
   $('#registerForm').onsubmit = async e => {
     e.preventDefault(); if (!needSb()) return;
-    const v = { first_name: $('#rf').value.trim(), last_name: $('#rl').value.trim(), phone: $('#rph').value.trim() };
-    const email = $('#re').value.trim(), pw = $('#rp').value;
-    const err = !v.first_name || !v.last_name ? 'أدخل الاسم الأول واسم العائلة.' : !emailOk(email) ? 'البريد الإلكتروني غير صحيح.'
-      : !phoneOk(v.phone) ? 'رقم الهاتف غير صحيح.' : passErr(pw) || (pw !== $('#rp2').value ? 'كلمتا المرور غير متطابقتين.' : '')
+    const v = { first_name: $('#rf').value.trim(), last_name: $('#rl').value.trim(), phone: normPhone($('#rph').value), parent_phone: normPhone($('#rpp').value) };
+    const email = loginId(v.phone), pw = $('#rp').value;
+    const err = !v.first_name || !v.last_name ? 'أدخل الاسم الأول واسم العائلة.' 
+      : !phoneOk(v.phone) ? 'رقم الهاتف غير صحيح.' : !phoneOk(v.parent_phone) ? 'رقم ولي الأمر غير صحيح.' : v.phone === v.parent_phone ? 'رقم ولي الأمر يجب أن يختلف عن رقمك.' : passErr(pw) || (pw !== $('#rp2').value ? 'كلمتا المرور غير متطابقتين.' : '')
       || (!$('#rt').checked ? 'يجب الموافقة على شروط الاستخدام.' : '');
     if (err) return toast(err, 'error');
     await busy(e.submitter, async () => {

@@ -51,7 +51,17 @@ async function loadAll() {
 function renderAll() { renderLessons(); renderCats(); renderNotifs(); fillSettings(); renderExport(); }
 
 /* ---------- رفع الصور ---------- */
+async function shrink(f) {
+  if (f.type === 'image/gif') return f;
+  try {
+    const im = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    const b = await new Promise(r => c.toBlob(r, 'image/webp', .85));
+    return b && b.type === 'image/webp' && b.size < f.size ? new File([b], 'i.webp', { type: b.type }) : f;
+  } catch { return f; }
+}
 async function upload(file, folder) {
+  file = await shrink(file);
   if (!OK_TYPES[file.type]) throw new Error('نوع الصورة غير مدعوم. استخدم JPG أو PNG أو WebP (صور HEIC غير مدعومة).');
   if (file.size > MAX_SIZE) throw new Error('حجم الصورة أكبر من 3MB.');
   const path = `${folder}/${crypto.randomUUID()}.${OK_TYPES[file.type]}`;
@@ -99,7 +109,7 @@ function previewCard() {
   $('#l_preview').innerHTML = `<article class="lcard"><div class="lcard-img">${S.previewImg ? `<img alt="" src="${esc(S.previewImg)}">` : ''}</div><div class="lcard-body">${cn ? `<span class="tag">${esc(cn)}</span>` : ''}<h3>${esc(t)}</h3><p>${esc($('#l_desc').value)}</p><span class="btn primary">دخول الدرس</span></div></article>`;
 }
 ['l_title', 'l_desc', 'l_cat'].forEach(id => $('#' + id).addEventListener('input', previewCard));
-$('#l_img').onchange = e => { const f = e.target.files[0]; if (!f) return; if (!OK_TYPES[f.type] || f.size > MAX_SIZE) { toast('صورة غير صالحة: JPG/PNG/WebP حتى 3MB.', 'error'); e.target.value = ''; return; } S.previewImg = URL.createObjectURL(f); previewCard(); };
+$('#l_img').onchange = e => { const f = e.target.files[0]; if (!f) return; if (!f.type.startsWith('image/') || f.size > 20 * 1024 * 1024) { toast('اختر صورة حتى 20MB.', 'error'); e.target.value = ''; return; } S.previewImg = URL.createObjectURL(f); previewCard(); };
 $('#lessonForm').onsubmit = e => { e.preventDefault(); act(e.submitter, async () => {
   const v = { title: $('#l_title').value.trim(), description: $('#l_desc').value.trim(), category_id: $('#l_cat').value || null, lesson_url: $('#l_url').value.trim(), sort_order: parseInt($('#l_order').value, 10) || 0, is_published: $('#l_pub').checked };
   if (!v.title) throw new Error('اسم الدرس مطلوب.');

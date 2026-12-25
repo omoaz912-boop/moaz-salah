@@ -20,7 +20,7 @@ async function loadCtl() {
 const set = (u, ban, reason, warn) => run(sb.rpc('admin_user', { u: u.id, ban, reason, warn })).then(load);
 function card(u) {
   const d = el('details', 'card'); d.append(el('summary', '', `${u.banned ? '⛔ ' : ''}${u.name || u.email} — آخر دخول: ${date(u.last_seen)}`));
-  const report = [`الاسم: ${u.name}`, `البريد: ${u.email}`, `الهاتف: ${u.phone || '—'}`, `أيام الدخول: ${u.visits || 0} | الدقائق: ${u.minutes || 0} | النقاط: ${u.points || 0}`, `لايكات: ${u.likes} | تعليقات: ${u.comments}`, 'الدروس المفتوحة:', ...(u.opens || []).map(o => `- ${o.title} (${date(o.at)})`), u.banned ? 'سبب الحظر: ' + u.ban_reason : '', u.warning ? 'التحذير: ' + u.warning : ''].filter(Boolean).join('\n');
+  const report = [`الاسم: ${u.name}`, `البريد: ${u.email}`, `الهاتف: ${u.phone || '—'}`, `ولي الأمر: ${u.parent_phone || '—'}`, `أيام الدخول: ${u.visits || 0} | الدقائق: ${u.minutes || 0} | النقاط: ${u.points || 0}`, `لايكات: ${u.likes} | تعليقات: ${u.comments}`, 'الدروس المفتوحة:', ...(u.opens || []).map(o => `- ${o.title} (${date(o.at)})`), u.banned ? 'سبب الحظر: ' + u.ban_reason : '', u.warning ? 'التحذير: ' + u.warning : ''].filter(Boolean).join('\n');
   d.append(el('pre', 'xpre', report), btn('نسخ التقرير', () => navigator.clipboard.writeText(report)));
   if (u.role !== 'admin') d.append(
     btn(u.banned ? 'فك الحظر' : 'حظر', () => { if (u.banned) return set(u, false, null, u.warning); const r = prompt('اكتب سبب الحظر'); if (r?.trim()) set(u, true, r.trim(), u.warning); }, 'danger'),
@@ -30,7 +30,7 @@ function card(u) {
 }
 const show = () => { const q = find.value.trim().toLowerCase(); list.replaceChildren(...users.filter(u => `${u.name} ${u.email}`.toLowerCase().includes(q)).map(card)); };
 find.oninput = show;
-async function load() { users = await run(sb.rpc('admin_report')); show(); }
+async function load() { users = await run(sb.rpc('admin_report')); const { data: pp } = await sb.rpc('admin_parents'); users.forEach(u => u.parent_phone = pp?.[u.id]); show(); }
 let seen = +localStorage.getItem('moaz_feed_seen') || 0;
 async function loadFeed() {
   if ($('#panel').hidden) return;

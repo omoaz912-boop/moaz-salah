@@ -11,6 +11,10 @@
 <link rel="stylesheet" href="extras.css">
 </head>
 <body>
+<div id="splash" role="status" aria-label="جارٍ التحميل"><div class="sp-ring"><img id="spImg" alt="" src="assets/images/owner.jpg"></div>
+<b class="sp-name" dir="ltr">Moaz Osman</b><div class="sp-bar"><i></i></div><small>بجميع الحقوق محفوظة لدى moaz © 2026</small></div>
+<script>try{var u=localStorage.getItem('moaz_loader');if(u)document.getElementById('spImg').src=u}catch(e){}
+setTimeout(function(){var s=document.getElementById('splash');s.classList.add('done');setTimeout(function(){s.remove()},700)},2600)</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
@@ -32,11 +36,12 @@
     <span class="brand-name" data-name>Moaz Osman</span><h1>أهلاً بعودتك</h1><p class="sub">سجّل الدخول لمتابعة دروسك.</p>
     <div class="free-pill" data-freepill hidden><span>اشتراك مجاني للجميع</span><button type="button" class="btn small" data-go="register">انضم الآن</button></div>
     <div class="setup-note" data-setup>لم يتم ضبط Supabase بعد. عدّل الملف config/supabase-config.js.</div>
-    <div class="field"><label for="le">البريد الإلكتروني</label><input id="le" type="email" dir="ltr" autocomplete="email" required></div>
+    <div class="field"><label for="le">رقم الهاتف أو البريد الإلكتروني</label><input id="le" type="text" dir="ltr" autocomplete="username" required></div>
     <div class="field"><label for="lp">كلمة المرور</label><input id="lp" type="password" dir="ltr" autocomplete="current-password" required></div>
     <button class="btn primary full" type="submit">تسجيل الدخول</button>
     <div class="row-between" style="margin-top:1rem"><button type="button" class="link" data-go="forgot">نسيت كلمة المرور؟</button><button type="button" class="link" data-go="register">إنشاء حساب جديد</button></div>
-    <div class="sign" data-sign></div>
+    <button type="button" class="btn full" id="emBtn" hidden>🆘 الدخول الطارئ</button>
+ <div class="sign" data-sign></div>
   </form></div></main>
 
 <!-- إنشاء حساب -->
@@ -46,8 +51,8 @@
     <span class="brand-name" data-name>Moaz Osman</span><h1>إنشاء حساب جديد</h1><p class="sub">أدخل بياناتك للانضمام إلى المنصة.</p>
     <div class="grid2"><div class="field"><label for="rf">الاسم الأول</label><input id="rf" autocomplete="given-name" required></div>
     <div class="field"><label for="rl">اسم العائلة</label><input id="rl" autocomplete="family-name" required></div></div>
-    <div class="field"><label for="re">البريد الإلكتروني</label><input id="re" type="email" dir="ltr" autocomplete="email" required></div>
-    <div class="field"><label for="rph">رقم الهاتف</label><input id="rph" type="tel" dir="ltr" autocomplete="tel" placeholder="+20XXXXXXXXXX" required></div>
+        <div class="field"><label for="rph">رقم الهاتف</label><input id="rph" type="tel" dir="ltr" autocomplete="tel" placeholder="+20XXXXXXXXXX" required></div>
+ <div class="field"><label for="rpp">رقم هاتف ولي الأمر</label><input id="rpp" type="tel" dir="ltr" placeholder="01XXXXXXXXX" required></div>
     <div class="grid2"><div class="field"><label for="rp">كلمة المرور</label><input id="rp" type="password" dir="ltr" autocomplete="new-password" required><span class="hint">8 أحرف على الأقل، وتحتوي حرفاً ورقماً</span></div>
     <div class="field"><label for="rp2">تأكيد كلمة المرور</label><input id="rp2" type="password" dir="ltr" autocomplete="new-password" required></div></div>
     <label class="check"><input type="checkbox" id="rt"><span>أوافق على شروط الاستخدام وسياسة الخصوصية للمنصة.</span></label>
@@ -150,4 +155,5 @@
 <script src="script.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="extras.js"></script>
+<script src="features.js"></script>
 </body></html>
